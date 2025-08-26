@@ -1,0 +1,396 @@
+/* ---- VARIABLES Y ESTILOS GLOBALES ---- */
+:root {
+    --primary-green: #50C878; /* Verde esmeralda más vibrante */
+    --secondary-green: #A7D7C5; /* Verde menta claro para acentos */
+    --dark-bg: #121212; /* Un negro más profundo y moderno */
+    --content-bg: #1a1a1a; /* Fondo para secciones */
+    --light-text: #EAEAEA;
+    --dark-text: #333;
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    line-height: 1.8;
+    overflow-x: hidden; /* Prevenir scroll horizontal */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+    color: var(--primary-green);
+    text-align: center;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    max-width: 800px; /* Mejorar legibilidad en párrafos largos */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content-section {
+    padding: 100px 0;
+    position: relative;
+    border-bottom: 1px solid #222;
+}
+.content-section:last-of-type {
+    border-bottom: none;
+}
+
+.icon-large {
+    display: block;
+    font-size: 3.5rem;
+    text-align: center;
+    color: var(--primary-green);
+    margin-bottom: 25px;
+    animation: glow 2.5s infinite ease-in-out;
+}
+
+
+/* ---- HERO SECTION ---- */
+#hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden; /* Ocultar el desbordamiento de la imagen con zoom */
+}
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1616374562541-e7323f462a64?q=80&w=1781&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    animation: zoom-in 15s ease-out forwards;
+    z-index: -1;
+}
+
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 6rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(80, 200, 120, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ---- SECCIONES DE CONTENIDO ---- */
+#rareza, #ciencia {
+    background-color: var(--content-bg);
+    text-align: center;
+}
+
+.highlight-stat {
+    font-size: 1.6em;
+    font-weight: 600;
+    color: var(--primary-green);
+    text-shadow: 0 0 10px rgba(80, 200, 120, 0.3);
+}
+
+#significado .card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+#significado .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    flex-basis: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+#significado .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 0, var(--primary-green), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    transform: scaleY(1.5);
+}
+
+#significado .card:hover::before {
+    opacity: 0.1;
+}
+
+#significado .card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+#significado .card i {
+    font-size: 3rem;
+    color: var(--primary-green);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+#significado .card:hover i {
+    transform: scale(1.1);
+}
+
+#significado .card h3 {
+    font-size: 1.6rem;
+    font-family: var(--font-title);
+    margin-bottom: 15px;
+}
+
+#ciencia strong {
+    color: var(--secondary-green);
+    font-weight: 600;
+}
+
+
+/* ---- NUEVA SECCIÓN CURIOSIDADES ---- */
+#curiosidades {
+    background-color: var(--content-bg);
+}
+.facts-list {
+    list-style: none;
+    max-width: 700px;
+    margin: 40px auto 0;
+    padding: 0;
+}
+.facts-list li {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-green);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+.facts-list li:hover {
+    background-color: rgba(80, 200, 120, 0.1);
+}
+.facts-list i {
+    color: var(--secondary-green);
+    font-size: 1.5rem;
+    margin-right: 20px;
+    min-width: 25px;
+}
+
+/* ---- GALERÍA DE NATURALEZA ---- */
+#naturaleza .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    height: 400px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    color: #fff;
+    padding: 50px 25px 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.overlay h3 {
+    font-family: var(--font-title);
+    font-size: 1.9rem;
+}
+
+/* ---- FOOTER ---- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #0c0c0c;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* ---- BOTÓN VOLVER ARRIBA ---- */
+#scrollTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--primary-green);
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    box-shadow: 0 5px 15px rgba(80, 200, 120, 0.3);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#scrollTopBtn:hover {
+    background-color: var(--secondary-green);
+    transform: translateY(-5px);
+}
+
+/* ---- ANIMACIONES ---- */
+@keyframes zoom-in {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.animate-on-load {
+    animation: fadeInDown 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+.animate-on-load:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+.hidden.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 5px var(--primary-green)); }
+    50% { filter: drop-shadow(0 0 15px var(--primary-green)); }
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+    .hero-content p {
+        font-size: 1.3rem;
+    }
+    h2 {
+        font-size: 2.2rem;
+    }
+    #significado .card {
+        flex-basis: 100%; /* Las tarjetas ocupan todo el ancho */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+    .content-section {
+        padding: 60px 0;
+    }
+    .facts-list li {
+        padding: 15px;
+        font-size: 1rem;
+    }
+}
